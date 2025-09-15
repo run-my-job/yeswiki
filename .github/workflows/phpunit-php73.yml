@@ -1,33 +1,12 @@
 name: Tests on php 7.3
 
-on:
-  workflow_dispatch:
-    inputs:
-      logLevel:
-        description: "Log level"
-        required: true
-        default: "warning"
-      tags:
-        description: "Tags"
-  push:
-    branches: [doryphore, ectoplasme]
-    paths:
-      - "composer.lock"
-      - "*.php"
-      - ".github/workflows/*.yml"
-  pull_request:
-    branches: [doryphore, doryphore-dev, ectoplasme]
-    paths:
-      - "composer.lock"
-      - "*.php"
-      - ".github/workflows/*.yml"
-
+on: push
 env:
   DB_NAME: yeswiki_test
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
 
     steps:
       - uses: actions/checkout@v2
